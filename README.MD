@@ -143,5 +143,3 @@ public void onChat(ClientChatReceivedEvent event) {
 ## Сборка
 
 JDK 8, Gradle Wrapper 7.6.1, Forge 10.13.4.1614. В PowerShell выполните `.\gradlew.bat clean build`. Зависимость для компиляции находится в `libs/Spark108-Core-1.2-dev.jar` и не включается в итоговый JAR. Результаты сборки находятся в `build/libs`. Тесты проверяют передачу через стандартный и изменённый `S02PacketChat`, сохранение компонентов, приоритеты привязок, пример JSON, обновление конфигурации через Spark108-Core и синхронизацию справочника FML.
-
-Файл `LICENSE` сохранён из исходного шаблона LuxinfineTeam.
