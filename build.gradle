@@ -15,8 +15,16 @@ apply plugin: 'forge'
 
 repositories { mavenCentral() }
 
+// ForgeGradle добавляет всё содержимое libs в implementation до явных зависимостей.
+configurations.implementation.dependencies.withType(FileCollectionDependency).all { dependency ->
+	if (dependency.files instanceof ConfigurableFileTree && dependency.files.dir == file('libs')) {
+		dependency.files.exclude 'Spark108-Core-1.2-dev.jar'
+	}
+}
+
 dependencies {
-	implementation files('libs/Spark108-Core-1.2-dev.jar')
+	implementation files(providers.gradleProperty('spark108CoreJar')
+			.orElse('../artifacts/1.7.10/Spark108-Core-1.5-dev.jar').get())
 	// Gradle 7.6.1 ships both libraries. Keep offline Forge workspaces usable.
 	testImplementation files("${gradle.gradleHomeDir}/lib/junit-4.13.2.jar",
 	                         "${gradle.gradleHomeDir}/lib/hamcrest-core-1.3.jar")

@@ -21,14 +21,23 @@ final class ChatConfig {
 
     static ConfigurationSection register(Consumer<ConfigurationSection> onChange) {
         ConfigurationSection section = new ConfigurationSection("corechat")
-                .add("channels", new JsonObject())
-                .add("autoDetectSender", true)
-                .add("logSenders", false)
-                .add("methodBindings", new JsonObject())
-                .add("classBindings", new JsonObject())
-                .add("packageBindings", new JsonObject())
-                .add("modBindings", new JsonObject())
-                .add("ignoredPackages", new ArrayList<String>());
+                .describe("Каналы чата", "Дополнительные каналы и правила выбора канала по источнику сообщения.")
+                .add("channels", new JsonObject(), "Дополнительные каналы",
+                        "Для каждого ID укажите название. Можно добавить до 64 каналов. Длина ID до 32 символов, названия до 64.")
+                .add("autoDetectSender", true, "Определять отправителя",
+                        "Выбирать канал по коду, который отправил сообщение. Явная метка канала действует при любом значении.")
+                .add("logSenders", false, "Журнал отправителей",
+                        "При автоопределении записывать в журнал мод, метод, правило и канал без текста сообщения.")
+                .add("methodBindings", new JsonObject(), "Каналы по методам",
+                        "Для каждого метода вида пакет.Класс#метод укажите ID канала. Это самое точное правило автоопределения.")
+                .add("classBindings", new JsonObject(), "Каналы по классам",
+                        "Для полного имени класса укажите ID канала. Привязка к методу имеет приоритет.")
+                .add("packageBindings", new JsonObject(), "Каналы по пакетам",
+                        "Для каждого Java-пакета укажите ID канала. Правило охватывает подпакеты. Более точный пакет имеет приоритет.")
+                .add("modBindings", new JsonObject(), "Каналы по модам",
+                        "Для каждого ID мода укажите ID канала. Это правило действует, если нет привязки к методу, классу или пакету.")
+                .add("ignoredPackages", new ArrayList<String>(), "Исключённые пакеты",
+                        "Список Java-пакетов, которые нужно пропускать вместе с подпакетами при поиске отправителя сообщения.");
         section.addChangeListener(onChange);
         ConfigManager.register(section);
         return section;

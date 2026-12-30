@@ -11,7 +11,7 @@ import ru.spark108.core.ConfigurationSection;
 
 @Mod(modid = Spark108CoreChat.MOD_ID, name = "Spark108-CoreChat", version = "@VERSION@",
         acceptedMinecraftVersions = "[1.7.10]", acceptableRemoteVersions = "*",
-        dependencies = "required-after:spark108core@[1.2,)")
+        dependencies = "required-after:spark108core@[1.5,)")
 public final class Spark108CoreChat {
     public static final String MOD_ID = "spark108corechat";
     private ConfigurationSection config;
